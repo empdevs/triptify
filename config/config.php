@@ -1,10 +1,10 @@
 <?php
 session_start();
 
-$host = "localhost";
-$user = "root";       
-$pass = "";          
-$db   = "triptify_db";   
+$host = "sql102.infinityfree.com";
+$user = "if0_40364233";       
+$pass = "GbAvt6DUgAwEdWh";          
+$db   = "if0_40364233_triptify_db";   
 
 // Buat koneksi
 $conn = mysqli_connect($host, $user, $pass, $db);
