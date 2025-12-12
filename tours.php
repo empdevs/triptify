@@ -43,7 +43,7 @@ if ($result && mysqli_num_rows($result) > 0) {
           <h5 class="card-title"><?=htmlspecialchars($t['title'])?></h5>
           <p class="card-text text-truncate"><?=htmlspecialchars($t['description'])?></p>
           <p class="mt-auto"><strong>Rp <?=number_format($t['price'],0,',','.')?></strong></p>
-          <a href="tour_detail.php?id=<?= $t['id'] ?>" class="btn btn-primary">Lihat</a>
+          <a href="tours_detail.php?id=<?= $t['id'] ?>" class="btn btn-primary">Lihat</a>
         </div>
       </div>
     </div>
