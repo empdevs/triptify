@@ -8,8 +8,22 @@ if (!is_logged_in() || current_user()['role'] !== 'admin') {
     exit;
 }
 
-// Ambil semua data tours
-$sql = "SELECT * FROM tours ORDER BY created_at DESC";
+
+// Ambil keyword pencarian (jika ada)
+$search = isset($_GET['search']) ? mysqli_real_escape_string($conn, $_GET['search']) : '';
+
+// Query dengan search
+if ($search) {
+    $sql = "SELECT * FROM tours 
+            WHERE title LIKE '%$search%' 
+            OR description LIKE '%$search%'
+            OR address LIKE '%$search%'
+            ORDER BY created_at DESC";
+} else {
+    // Default tanpa search
+    $sql = "SELECT * FROM tours ORDER BY created_at DESC";
+}
+
 $result = mysqli_query($conn, $sql);
 ?>
 <!doctype html>
@@ -22,8 +36,15 @@ $result = mysqli_query($conn, $sql);
 <body class="container py-4">
 <h1 class="mb-4">Kelola Data Tours</h1>
 
-<a href="tours_create.php" class="btn btn-primary mb-3">+ Tambah Tour</a>
-
+<div class="d-flex justify-content-between">
+    <a href="tours_create.php" class="btn btn-primary mb-3">+ Tambah Tour</a>
+    <form method="GET" class="mb-3 d-flex" style="max-width: 400px;">
+        <input type="text" name="search" class="form-control me-2"
+            placeholder="Cari nama, deskripsi, atau alamat..."
+            value="<?= htmlspecialchars($search) ?>">
+        <button class="btn btn-success">Cari</button>
+    </form>
+</div>
 <table class="table table-bordered table-striped">
     <thead class="table-light">
         <tr>
